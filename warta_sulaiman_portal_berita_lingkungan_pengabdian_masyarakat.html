@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mahasiswa KKNT Universitas Telkom Edukasi Warga Desa Sulaiman Olah Sampah Jadi Pupuk Organik Cair | WARTA SULAIMAN</title>
+  <meta name="description" content="Pendataan terhadap empat kepala keluarga di RT 03/RW 03 Desa Sulaiman mencatat timbulan sampah harian mencapai 30 kilogram dengan proporsi seimbang antara limbah organik dan anorganik.">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Plus Jakarta Sans & Merriweather untuk nuansa editorial modern -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome untuk Ikon Editorial & UI -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Merriweather"', 'serif'],
+          },
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+            },
+            accent: {
+              500: '#d97706',
+              600: '#b45309',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-brand-600 selection:text-white">
+
+  <!-- Reading Progress Bar -->
+  <div class="fixed top-0 left-0 w-full h-1 bg-slate-200 z-50">
+    <div id="readingProgress" class="h-full bg-brand-600 w-0 transition-all duration-150"></div>
+  </div>
+
+  <!-- Top Utility Bar -->
+  <div class="bg-slate-900 text-slate-300 text-xs border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-col sm:flex-row justify-between items-center gap-2">
+      <div class="flex items-center space-x-3">
+        <span class="inline-flex items-center text-emerald-400 font-semibold">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 mr-2 animate-pulse"></span>
+          EDISI KHUSUS JURNALISME DATA
+        </span>
+        <span class="hidden md:inline text-slate-600">|</span>
+        <span>Sabtu, 24 Oktober 2026</span>
+      </div>
+      <div class="flex items-center space-x-4 text-slate-400">
+        <span><i class="fa-solid fa-location-dot text-brand-600 mr-1.5"></i>Desa Sulaiman, Kabupaten Bandung</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Masthead / Header Portal Berita -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center py-4 md:py-5">
+        <!-- Logo & Tagline -->
+        <a href="#" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-brand-700 text-white flex items-center justify-center shadow-md group-hover:bg-brand-800 transition">
+            <i class="fa-solid fa-newspaper text-xl sm:text-2xl"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">WARTA <span class="text-brand-700">SULAIMAN</span></span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-500 font-medium">Kanal Informasi Lingkungan &amp; Pengabdian Masyarakat</p>
+          </div>
+        </a>
+
+        <!-- Desktop Action Tools -->
+        <div class="hidden md:flex items-center space-x-3">
+          <div class="flex items-center bg-slate-100 rounded-lg p-1 border border-slate-200" title="Atur Ukuran Teks Artikel">
+            <button onclick="changeFontSize(-1)" class="px-2.5 py-1.5 text-xs font-bold text-slate-700 hover:bg-white hover:shadow-sm rounded-md transition" aria-label="Perkecil teks">A-</button>
+            <span class="text-slate-300 px-1">|</span>
+            <button onclick="changeFontSize(1)" class="px-2.5 py-1.5 text-xs font-bold text-slate-700 hover:bg-white hover:shadow-sm rounded-md transition" aria-label="Perbesar teks">A+</button>
+          </div>
+          <button onclick="copyArticleLink()" class="inline-flex items-center gap-2 px-4 py-2 bg-brand-700 hover:bg-brand-800 text-white text-xs font-semibold rounded-lg shadow-sm transition">
+            <i class="fa-solid fa-share-nodes"></i>
+            <span>Bagikan Berita</span>
+          </button>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobileMenuBtn" class="md:hidden p-2.5 rounded-lg text-slate-600 hover:bg-slate-100 focus:outline-none" aria-label="Buka menu navigasi">
+          <i class="fa-solid fa-bars text-xl"></i>
+        </button>
+      </div>
+
+      <!-- Navigation Bar -->
+      <nav id="mainNav" class="hidden md:flex items-center space-x-1 border-t border-slate-100 py-2.5 overflow-x-auto">
+        <a href="#berita-utama" class="px-3.5 py-1.5 rounded-lg text-sm font-bold text-brand-700 bg-brand-50 transition">Berita Utama</a>
+        <a href="#video-edukasi" class="px-3.5 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:text-brand-700 hover:bg-slate-50 transition">Lingkungan</a>
+        <a href="#tahapan-poc" class="px-3.5 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:text-brand-700 hover:bg-slate-50 transition">Inovasi Desa</a>
+        <a href="#tim-kknt" class="px-3.5 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:text-brand-700 hover:bg-slate-50 transition">Pengabdian Masyarakat</a>
+        <a href="#data-audit" class="px-3.5 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:text-brand-700 hover:bg-slate-50 transition flex items-center gap-1.5">
+          <span>Data &amp; Fakta</span>
+          <span class="px-1.5 py-0.5 text-[10px] font-bold bg-amber-100 text-amber-800 rounded">INTERAKTIF</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobileNav" class="hidden md:hidden bg-white border-t border-slate-200 px-4 pt-2 pb-4 space-y-1 shadow-lg">
+      <a href="#berita-utama" class="block px-3 py-2.5 rounded-lg text-sm font-bold text-brand-700 bg-brand-50">Berita Utama</a>
+      <a href="#video-edukasi" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Lingkungan</a>
+      <a href="#tahapan-poc" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Inovasi Desa</a>
+      <a href="#tim-kknt" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Pengabdian Masyarakat</a>
+      <a href="#data-audit" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Data &amp; Fakta</a>
+      <div class="pt-3 mt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+        <div class="flex items-center bg-slate-100 rounded-lg p-1">
+          <button onclick="changeFontSize(-1)" class="px-3 py-1.5 text-xs font-bold text-slate-700">A-</button>
+          <button onclick="changeFontSize(1)" class="px-3 py-1.5 text-xs font-bold text-slate-700">A+</button>
+        </div>
+        <button onclick="copyArticleLink()" class="flex-1 py-2 px-3 bg-brand-700 text-white text-xs font-semibold rounded-lg text-center">
+          <i class="fa-solid fa-share-nodes mr-1.5"></i>Bagikan Berita
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main id="berita-utama" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+    
+    <!-- Breadcrumb -->
+    <nav aria-label="Breadcrumb" class="flex items-center text-xs text-slate-500 mb-4 space-x-2 overflow-x-auto whitespace-nowrap">
+      <a href="#" class="hover:text-brand-700">Beranda</a>
+      <i class="fa-solid fa-chevron-right text-[10px] text-slate-400"></i>
+      <a href="#tim-kknt" class="hover:text-brand-700">Pengabdian Masyarakat</a>
+      <i class="fa-solid fa-chevron-right text-[10px] text-slate-400"></i>
+      <span class="text-slate-700 font-medium">Desa Sulaiman RW 03 / RT 03</span>
+    </nav>
+
+    <!-- 2-Column Editorial Layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
+      
+      <!-- Left Main Article Column (8 cols) -->
+      <article class="lg:col-span-8 bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-8 lg:p-10">
+        
+        <!-- Category Badge -->
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-50 border border-brand-100 text-brand-700 text-xs font-extrabold tracking-wider uppercase mb-4">
+          <span class="w-1.5 h-1.5 rounded-full bg-brand-600"></span>
+          PENGABDIAN MASYARAKAT • LINGKUNGAN
+        </div>
+
+        <!-- Headline (H1) -->
+        <h1 class="text-2xl sm:text-3xl lg:text-[2.25rem] font-extrabold text-slate-900 leading-tight tracking-tight mb-4">
+          Mahasiswa KKNT Universitas Telkom Edukasi Warga Desa Sulaiman Olah Sampah Jadi Pupuk Organik Cair
+        </h1>
+
+        <!-- Subheadline / Lead -->
+        <p class="text-base sm:text-lg text-slate-600 font-medium leading-relaxed mb-6 border-l-4 border-brand-600 pl-4 bg-slate-50/80 py-2.5 pr-3 rounded-r-lg">
+          Pendataan terhadap empat kepala keluarga di RT 03/RW 03 mencatat timbulan sampah harian mencapai 30 kilogram dengan proporsi seimbang antara limbah organik dan anorganik.
+        </p>
+
+        <!-- Byline & Metadata -->
+        <div class="flex flex-wrap items-center justify-between gap-4 py-3.5 border-y border-slate-200 mb-7 text-xs sm:text-sm text-slate-500">
+          <div class="flex flex-wrap items-center gap-y-1 gap-x-2">
+            <span class="font-bold text-slate-800"><i class="fa-solid fa-pen-nib text-brand-600 mr-1.5"></i>Oleh Tim Redaksi</span>
+            <span>•</span>
+            <span>Sumber: <strong class="font-semibold text-slate-700">Laporan Kelompok 3 KKNT Universitas Telkom</strong></span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="inline-flex items-center bg-slate-100 text-slate-700 px-2.5 py-1 rounded-md font-medium">
+              <i class="fa-regular fa-clock mr-1.5 text-brand-600"></i>Waktu baca: 4 menit
+            </span>
+          </div>
+        </div>
+
+        <!-- Multimedia Utama: Responsive 16:9 YouTube Embed -->
+        <figure id="video-edukasi" class="mb-8 bg-slate-900 rounded-2xl overflow-hidden shadow-md border border-slate-200">
+          <div class="relative w-full aspect-video bg-black">
+            <iframe 
+              class="absolute inset-0 w-full h-full"
+              src="https://www.youtube.com/embed/nuReuaLv2nU" 
+              title="Video Edukasi Pembuatan Pupuk Organik Cair - KKNT Universitas Telkom" 
+              frameborder="0" 
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+              allowfullscreen>
+            </iframe>
+          </div>
+          <figcaption class="bg-slate-50 p-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              <i class="fa-solid fa-circle-play text-red-600 mr-1.5"></i>
+              <strong>Video Tutorial Edukasi Pembuatan Pupuk Organik Cair (POC) dari Limbah Rumah Tangga</strong> yang dibagikan kepada warga RT 03/RW 03 Desa Sulaiman.
+            </p>
+            <a href="https://youtu.be/nuReuaLv2nU?si=Inmgi7Y_1u3_Jofe" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition shadow-sm">
+              <i class="fa-brands fa-youtube text-sm"></i>
+              <span>Tonton langsung di YouTube</span>
+            </a>
+          </figcaption>
+        </figure>
+
+        <!-- Article Body Text (Adjustable Font Size) -->
+        <div id="articleBody" class="space-y-5 text-slate-700 leading-relaxed text-[16px] sm:text-[17px]">
+          
+          <p class="first-letter:text-5xl first-letter:font-extrabold first-letter:text-brand-700 first-letter:mr-3 first-letter:float-left first-letter:leading-none">
+            <strong>DESA SULAIMAN, WARTA SULAIMAN</strong> — Persoalan timbulan sampah domestik di kawasan permukiman menuntut keterlibatan aktif warga sejak dari sumber rumah tangga. Menjawab tantangan tersebut, <strong>Kelompok 3 Kuliah Kerja Nyata Tematik (KKNT)</strong> Program Studi Manajemen Bisnis Telekomunikasi dan Informatika, Fakultas Ekonomi dan Bisnis, <strong>Universitas Telkom</strong> melaksanakan aksi pendataan sampah sekaligus edukasi pengolahan limbah organik menjadi Pupuk Organik Cair (POC) di Kampung Sulaiman, RT 03/RW 03, Desa Sulaiman, Kabupaten Bandung, pada Sabtu (24/10/2026).
+          </p>
+
+          <p>
+            Kegiatan pengabdian kepada masyarakat ini berlangsung di bawah bimbingan dosen pembina lapangan, <strong>Dr. M. Yahya Arwiyah, S.H., M.H.</strong> dan <strong>Ibu Ayu</strong>. Program ini dirancang tidak sekadar memetakan volume sampah harian warga, tetapi juga menghadirkan solusi praktis pengolahan limbah dapur agar tidak menumpuk maupun berakhir dengan pembakaran terbuka.
+          </p>
+
+          <!-- Highlight Box: Tim Pelaksana Mahasiswa -->
+          <div id="tim-kknt" class="my-6 bg-slate-50 border border-slate-200 rounded-xl p-5">
+            <div class="flex items-center gap-2.5 mb-3">
+              <div class="w-8 h-8 rounded-lg bg-brand-100 text-brand-700 flex items-center justify-center">
+                <i class="fa-solid fa-users"></i>
+              </div>
+              <h2 class="text-sm font-extrabold uppercase tracking-wider text-slate-800">Tim Pelaksana Kelompok 3 KKNT Universitas Telkom</h2>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
+              <div class="flex items-center gap-2.5 bg-white p-2.5 rounded-lg border border-slate-200/70">
+                <span class="px-2 py-0.5 text-[11px] font-bold bg-brand-700 text-white rounded">KETUA</span>
+                <span class="font-bold text-slate-900">Muhamad Rafli Hidayat</span>
+              </div>
+              <div class="flex items-center gap-2.5 bg-white p-2.5 rounded-lg border border-slate-200/70">
+                <span class="px-2 py-0.5 text-[11px] font-semibold bg-slate-200 text-slate-700 rounded">ANGGOTA</span>
+                <span class="font-medium text-slate-800">Sharleen Amanda Wijaya</span>
+              </div>
+              <div class="flex items-center gap-2.5 bg-white p-2.5 rounded-lg border border-slate-200/70">
+                <span class="px-2 py-0.5 text-[11px] font-semibold bg-slate-200 text-slate-700 rounded">ANGGOTA</span>
+                <span class="font-medium text-slate-800">Muhammad Fakhri Ahzami</span>
+              </div>
+              <div class="flex items-center gap-2.5 bg-white p-2.5 rounded-lg border border-slate-200/70">
+                <span class="px-2 py-0.5 text-[11px] font-semibold bg-slate-200 text-slate-700 rounded">ANGGOTA</span>
+                <span class="font-medium text-slate-800">Dzaky Rizqi Fahmi Effendi</span>
+              </div>
+              <div class="flex items-center gap-2.5 bg-white p-2.5 rounded-lg border border-slate-200/70 sm:col-span-2">
+                <span class="px-2 py-0.5 text-[11px] font-semibold bg-slate-200 text-slate-700 rounded">ANGGOTA</span>
+                <span class="font-medium text-slate-800">Azril Kaffa Husaeni</span>
+              </div>
+            </div>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 pt-2">
+            Audit Sampah 4 Kepala Keluarga: 30 Kilogram Terpilah Seimbang
+          </h2>
+
+          <p>
+            Dalam survei dan audit sampah lapangan, tim mahasiswa mendata empat Kepala Keluarga (KK) dengan total cakupan 16 jiwa di lingkungan RT 03/RW 03. Keempat responden tersebut meliputi keluarga <strong>Bapak Mega</strong> (4 jiwa dengan timbulan 10 kg), <strong>Bapak John Effendi</strong> (2 jiwa dengan timbulan 5 kg), <strong>Bapak Karyanto</strong> (6 jiwa dengan timbulan 5 kg), serta <strong>Bapak Ardi</strong> (4 anggota keluarga dengan 3 orang berpenghuni dan timbulan 10 kg).
+          </p>
+
+          <p>
+            Hasil pengukuran menunjukkan bahwa total timbulan sampah dari keempat rumah tangga mencapai <strong>30 kilogram</strong>, dengan rata-rata 7,5 kilogram per keluarga. Menariknya, komposisi limbah terbagi secara proporsional menjadi <strong>15 kilogram (50%) sampah organik</strong> dan <strong>15 kilogram (50%) sampah anorganik</strong>, dengan catatan <strong>0 kilogram residu</strong> karena seluruh responden (100%) telah menerapkan pemilahan awal dari rumah.
+          </p>
+
+          <!-- Data Journalism Section: Visualisasi Statistik & Tabel Interaktif -->
+          <section id="data-audit" class="my-8 bg-slate-900 text-white rounded-2xl p-5 sm:p-7 shadow-lg border border-slate-800">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-6 border-b border-slate-700/80">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-widest text-emerald-400">INFOGRAFIK &amp; DATA LAPANGAN</span>
+                <h3 class="text-lg sm:text-xl font-extrabold text-white mt-0.5">Komposisi Timbulan Sampah RT 03/RW 03</h3>
+              </div>
+              <span class="text-xs text-slate-400 bg-slate-800 px-3 py-1 rounded-full border border-slate-700">Audit 24 Okt 2026 • 4 KK (16 Jiwa)</span>
+            </div>
+
+            <!-- 4 Kartu Statistik Utama -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mb-6">
+              <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4 text-center">
+                <div class="w-9 h-9 mx-auto mb-2 rounded-lg bg-blue-500/20 text-blue-400 flex items-center justify-center">
+                  <i class="fa-solid fa-scale-balanced"></i>
+                </div>
+                <div class="text-2xl sm:text-3xl font-extrabold text-white">30 <span class="text-sm font-semibold text-slate-300">Kg</span></div>
+                <div class="text-xs text-slate-400 mt-1 font-medium">Total Sampah</div>
+              </div>
+
+              <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4 text-center">
+                <div class="w-9 h-9 mx-auto mb-2 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+                  <i class="fa-solid fa-leaf"></i>
+                </div>
+                <div class="text-2xl sm:text-3xl font-extrabold text-emerald-400">50%</div>
+                <div class="text-xs text-slate-400 mt-1 font-medium">Organik (15 Kg)</div>
+              </div>
+
+              <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4 text-center">
+                <div class="w-9 h-9 mx-auto mb-2 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center">
+                  <i class="fa-solid fa-bottle-water"></i>
+                </div>
+                <div class="text-2xl sm:text-3xl font-extrabold text-amber-400">50%</div>
+                <div class="text-xs text-slate-400 mt-1 font-medium">Anorganik (15 Kg)</div>
+              </div>
+
+              <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4 text-center">
+                <div class="w-9 h-9 mx-auto mb-2 rounded-lg bg-purple-500/20 text-purple-400 flex items-center justify-center">
+                  <i class="fa-solid fa-check-double"></i>
+                </div>
+                <div class="text-2xl sm:text-3xl font-extrabold text-purple-400">100%</div>
+                <div class="text-xs text-slate-400 mt-1 font-medium">Memilah Sampah</div>
+              </div>
+            </div>
+
+            <!-- Visual Bar Proporsi -->
+            <div class="mb-7 bg-slate-800/60 p-4 rounded-xl border border-slate-700/70">
+              <div class="flex justify-between text-xs font-semibold mb-2">
+                <span class="text-emerald-400"><i class="fa-solid fa-circle text-[8px] mr-1.5"></i>Sampah Organik: 15 Kg (50%)</span>
+                <span class="text-amber-400">Sampah Anorganik: 15 Kg (50%)<i class="fa-solid fa-circle text-[8px] ml-1.5"></i></span>
+              </div>
+              <div class="w-full h-3.5 rounded-full overflow-hidden flex bg-slate-700">
+                <div class="bg-emerald-500 h-full transition-all duration-500" style="width: 50%;" title="Organik 50%"></div>
+                <div class="bg-amber-500 h-full transition-all duration-500" style="width: 50%;" title="Anorganik 50%"></div>
+              </div>
+              <p class="text-[11px] text-slate-400 mt-2 text-right">Residu tercatat: 0 Kg (0%) • Rata-rata timbulan: 7,5 Kg/KK</p>
+            </div>
+
+            <!-- Interactive Controls untuk Tabel Responden -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+              <h4 class="text-sm font-bold text-slate-200">Rincian Data Audit per Kepala Keluarga</h4>
+              <div class="flex flex-wrap items-center gap-2">
+                <select id="filterMetode" onchange="renderRespondentTable()" class="bg-slate-800 text-slate-200 text-xs rounded-lg px-3 py-2 border border-slate-700 focus:outline-none focus:border-emerald-500">
+                  <option value="all">Semua Pengelolaan Akhir</option>
+                  <option value="daur-ulang">Daur Ulang / Pengepul</option>
+                  <option value="tps">TPS Umum</option>
+                  <option value="bakar">Dibakar Harian</option>
+                  <option value="koordinasi">Koordinasi RW</option>
+                </select>
+                <button onclick="toggleSortVolume()" id="sortBtn" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs rounded-lg px-3 py-2 border border-slate-700 transition inline-flex items-center gap-1.5">
+                  <i class="fa-solid fa-sort"></i>
+                  <span>Urutkan Volume</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Responsive Interactive Table -->
+            <div class="overflow-x-auto rounded-xl border border-slate-700">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr class="bg-slate-800 text-slate-300 border-b border-slate-700">
+                    <th class="py-3 px-3.5 font-bold">Kepala Keluarga</th>
+                    <th class="py-3 px-3 font-bold text-center">Anggota</th>
+                    <th class="py-3 px-3 font-bold text-center">Organik</th>
+                    <th class="py-3 px-3 font-bold text-center">Anorganik</th>
+                    <th class="py-3 px-3 font-bold text-center">Total</th>
+                    <th class="py-3 px-3.5 font-bold">Pengelolaan Akhir</th>
+                  </tr>
+                </thead>
+                <tbody id="respondentTableBody" class="divide-y divide-slate-800 bg-slate-900/50 text-slate-200">
+                  <!-- Diisi secara dinamis melalui JavaScript -->
+                </tbody>
+                <tfoot>
+                  <tr class="bg-slate-800/90 font-bold text-white border-t border-slate-700">
+                    <td class="py-3 px-3.5">Total (4 KK)</td>
+                    <td class="py-3 px-3 text-center">16 Jiwa</td>
+                    <td class="py-3 px-3 text-center text-emerald-400">15,0 Kg</td>
+                    <td class="py-3 px-3 text-center text-amber-400">15,0 Kg</td>
+                    <td class="py-3 px-3 text-center">30,0 Kg</td>
+                    <td class="py-3 px-3.5 text-xs text-slate-400">100% Memilah Awal</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </section>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 pt-2">
+            Ragam Pola Pengelolaan Akhir dan Tantangan di Lapangan
+          </h2>
+
+          <p>
+            Hasil observasi menunjukkan bahwa fasilitas Tempat Pembuangan Sampah (TPS) di wilayah RT 03/RW 03 sebenarnya telah tersedia. Meski demikian, cara pengelolaan akhir yang ditempuh oleh masing-masing rumah tangga masih sangat beragam dan memunculkan sejumlah catatan lapangan.
+          </p>
+
+          <p>
+            Keluarga <strong>Bapak John Effendi</strong>, misalnya, telah membangun kebiasaan ramah lingkungan dengan memisahkan sampah plastik—yang didominasi botol air mineral—untuk disetorkan atau dijual kepada penampung daur ulang, sekaligus membiasakan anggota keluarga menghabiskan makanan guna mencegah timbulnya sisa organik. Sementara itu, keluarga <strong>Bapak Karyanto</strong> membuang sampah terpilahnya ke TPS umum dan mengusulkan agar terdapat pengepul barang rongsok yang rutin mengambil sampah anorganik sehingga pemilahan warga menjadi lebih efektif.
+          </p>
+
+          <p>
+            Di sisi lain, keluarga <strong>Bapak Ardi</strong> membuang sampah harian ke sebuah bangunan pengumpulan sampah yang rutin dibakar setiap hari. Pihak keluarga juga menyoroti masih adanya warga maupun asisten rumah tangga (ART) yang membuang sampah di luar bangunan TPS. Kondisi ini dinilai memerlukan penyuluhan rutin bagi warga Desa Sulaiman serta arahan tegas dari pengurus RW terkait tata kelola sisa makanan dan kedisiplinan membuang sampah.
+          </p>
+
+          <!-- Blockquote Kutipan Ketua RW 03 -->
+          <blockquote class="my-7 relative bg-brand-50/70 border-l-4 border-brand-700 rounded-r-2xl p-6 sm:p-7">
+            <i class="fa-solid fa-quote-left text-3xl text-brand-600/25 absolute top-4 right-5"></i>
+            <p class="font-serif italic text-lg sm:text-xl text-slate-900 leading-relaxed mb-3">
+              “Dari yang saya perhatikan responsnya lumayan bagus. Mungkin karena kesibukan saja belum bisa teraplikasi maksimal.”
+            </p>
+            <footer class="flex items-center gap-3 text-sm">
+              <div class="w-9 h-9 rounded-full bg-brand-700 text-white font-bold flex items-center justify-center text-xs">BM</div>
+              <div>
+                <div class="font-extrabold text-slate-900">Bapak Mega</div>
+                <div class="text-xs text-slate-600">Ketua RW 03 Desa Sulaiman</div>
+              </div>
+            </footer>
+          </blockquote>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 pt-2">
+            Antusiasme Tinggi terhadap Video Edukasi, Terkendala Kesibukan Warga
+          </h2>
+
+          <p>
+            Untuk menekan ketergantungan pada pembakaran sampah dan memanfaatkan 50 persen potensi limbah organik rumah tangga, tim mahasiswa menyebarkan video tutorial pembuatan Pupuk Organik Cair (POC) melalui grup percakapan warga (<em>WhatsApp Group</em>) RT 03/RW 03. Berdasarkan evaluasi bersama Ketua RW 03, <strong>Bapak Mega</strong>, distribusi materi melalui platform digital tersebut efektif menjangkau warga dan mendapatkan sambutan yang positif.
+          </p>
+
+          <p>
+            Kendati demikian, respons baik terhadap video edukasi belum sepenuhnya berbanding lurus dengan praktik mandiri di rumah tangga. Padatnya aktivitas pekerjaan dan kegiatan kedinasan warga sekitar menjadi faktor utama yang membatasi waktu luang masyarakat untuk menyiapkan bahan baku serta memantau proses fermentasi pupuk cair di rumah.
+          </p>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 pt-2">
+            Rencana Tindak Lanjut dan Rekomendasi Keberlanjutan
+          </h2>
+
+          <p>
+            Merespons dinamika lapangan tersebut, Kelompok 3 KKNT Universitas Telkom merekomendasikan penyesuaian strategi pendampingan yang lebih adaptif terhadap jadwal warga. Ke depan, pengurus lingkungan bersama tim pengabdian disarankan untuk mengadakan kegiatan praktik bersama (<em>workshop</em> singkat) pembuatan POC pada akhir pekan saat warga terbebas dari aktivitas kedinasan. Selain itu, pembentukan kemitraan terjadwal dengan pengepul barang rongsok setempat diharapkan mampu memperkuat rantai daur ulang sampah anorganik di Desa Sulaiman secara berkelanjutan.
+          </p>
+
+        </div>
+
+        <!-- Article Tags & Bottom Share -->
+        <div class="mt-9 pt-6 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-bold text-slate-500 mr-1">Topik:</span>
+            <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">#DesaSulaiman</span>
+            <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">#KKNTUniversitasTelkom</span>
+            <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">#PupukOrganikCair</span>
+            <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">#PemilahanSampah</span>
+          </div>
+          <button onclick="copyArticleLink()" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">
+            <i class="fa-regular fa-copy"></i>
+            <span>Salin Tautan Artikel</span>
+          </button>
+        </div>
+
+      </article>
+
+      <!-- Right Sidebar Column (4 cols) -->
+      <aside class="lg:col-span-4 space-y-6">
+        
+        <!-- Sidebar Card 1: Sorotan Evaluasi Program -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-6">
+          <div class="flex items-center gap-2.5 pb-3.5 mb-4 border-b border-slate-100">
+            <span class="w-2 h-6 rounded-full bg-brand-600"></span>
+            <h3 class="text-base font-extrabold text-slate-900 uppercase tracking-wide">Sorotan Evaluasi Program</h3>
+          </div>
+
+          <div class="space-y-4">
+            <!-- Kelebihan -->
+            <div class="p-4 rounded-xl bg-emerald-50/80 border border-emerald-200/70">
+              <div class="flex items-center gap-2 text-emerald-800 font-bold text-sm mb-1.5">
+                <i class="fa-solid fa-circle-check text-emerald-600"></i>
+                <span>Kelebihan Program</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                Media video edukasi pembuatan Pupuk Organik Cair mendapatkan respons yang sangat baik dan positif dari masyarakat RT 03/RW 03 melalui grup komunikasi warga.
+              </p>
+            </div>
+
+            <!-- Hambatan -->
+            <div class="p-4 rounded-xl bg-amber-50/80 border border-amber-200/70">
+              <div class="flex items-center gap-2 text-amber-800 font-bold text-sm mb-1.5">
+                <i class="fa-solid fa-triangle-exclamation text-amber-600"></i>
+                <span>Hambatan Implementasi</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                Praktik pembuatan POC secara mandiri belum berjalan optimal karena keterbatasan waktu akibat kesibukan kerja dan aktivitas kedinasan warga sekitar.
+              </p>
+            </div>
+
+            <!-- Catatan Strategis -->
+            <div class="p-4 rounded-xl bg-blue-50/80 border border-blue-200/70">
+              <div class="flex items-center gap-2 text-blue-800 font-bold text-sm mb-1.5">
+                <i class="fa-solid fa-clipboard-check text-blue-600"></i>
+                <span>Catatan Strategis</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                Koordinasi dengan Ketua RW 03 telah terlaksana dengan baik; dibutuhkan penyesuaian jadwal pendampingan akhir pekan yang lebih fleksibel.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sidebar Card 2: Tahapan Singkat Pembuatan POC -->
+        <div id="tahapan-poc" class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-6 sticky top-24">
+          <div class="flex items-center justify-between pb-3.5 mb-4 border-b border-slate-100">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2 h-6 rounded-full bg-amber-500"></span>
+              <h3 class="text-base font-extrabold text-slate-900 uppercase tracking-wide">Panduan Singkat POC</h3>
+            </div>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-brand-100 text-brand-800">DIY Warga</span>
+          </div>
+          
+          <p class="text-xs text-slate-500 mb-4 leading-relaxed">
+            Ringkasan langkah praktis mengolah limbah dapur menjadi Pupuk Organik Cair (POC) skala rumah tangga:
+          </p>
+
+          <ol class="space-y-3.5 text-xs sm:text-sm">
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-brand-700 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+              <div>
+                <strong class="text-slate-900 block">Pencacahan Bahan Organik</strong>
+                <span class="text-slate-600">Potong kecil (1–2 cm) sisa sayuran, kulit buah, dan dedaunan agar proses penguraian lebih cepat.</span>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-brand-700 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+              <div>
+                <strong class="text-slate-900 block">Pencampuran Larutan Fermentasi</strong>
+                <span class="text-slate-600">Masukkan ke wadah tertutup, tambahkan air (1:1) serta larutan gula merah/molase atau air cucian beras sebagai nutrisi mikroba.</span>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-brand-700 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+              <div>
+                <strong class="text-slate-900 block">Fermentasi &amp; Pelepasan Gas</strong>
+                <span class="text-slate-600">Simpan di tempat teduh selama 1–2 minggu. Aduk dan buka tutup wadah sebentar setiap hari untuk membuang gas fermentasi.</span>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-brand-700 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">4</span>
+              <div>
+                <strong class="text-slate-900 block">Penyaringan &amp; Aplikasi Tanaman</strong>
+                <span class="text-slate-600">Saring cairan pupuk yang sudah matang, encerkan dengan air bersih, lalu siramkan ke area perakaran tanaman pekarangan.</span>
+              </div>
+            </li>
+          </ol>
+
+          <div class="mt-5 pt-4 border-t border-slate-100">
+            <a href="#video-edukasi" class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-800 font-bold text-xs transition border border-brand-200">
+              <i class="fa-solid fa-play"></i>
+              <span>Lihat Video Tutorial di Atas</span>
+            </a>
+          </div>
+        </div>
+
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- Footer Portal Berita -->
+  <footer class="bg-slate-900 text-slate-300 border-t border-slate-800 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-slate-800">
+        
+        <div class="md:col-span-6 space-y-3">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-lg bg-brand-600 text-white flex items-center justify-center">
+              <i class="fa-solid fa-newspaper"></i>
+            </div>
+            <span class="text-xl font-extrabold text-white tracking-tight">WARTA <span class="text-emerald-400">SULAIMAN</span></span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed max-w-md">
+            Kanal Informasi Lingkungan &amp; Pengabdian Masyarakat. Menyajikan liputan berbasis data lapangan mengenai pengelolaan sampah berkelanjutan, pemberdayaan warga, dan inovasi desa.
+          </p>
+        </div>
+
+        <div class="md:col-span-6 space-y-2.5 text-xs sm:text-sm">
+          <h4 class="font-bold text-white uppercase tracking-wider text-xs">Kredit Sumber &amp; Penelitian</h4>
+          <p class="text-slate-400 leading-relaxed">
+            Disusun berdasarkan laporan lapangan <strong>Kelompok 3 Kuliah Kerja Nyata Tematik (KKNT)</strong> Program Studi Manajemen Bisnis Telekomunikasi dan Informatika, Fakultas Ekonomi dan Bisnis, <strong>Universitas Telkom (2026)</strong>.
+          </p>
+          <p class="text-slate-500 text-xs">
+            Dosen Pembina: Dr. M. Yahya Arwiyah, S.H., M.H. &amp; Ibu Ayu • Mitra Wilayah: RW 03 / RT 03 Desa Sulaiman.
+          </p>
+        </div>
+
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-slate-500">
+        <p>&copy; 2026 WARTA SULAIMAN — Redaksi Jurnalisme Data &amp; Pengabdian Masyarakat. Hak Cipta Dilindungi.</p>
+        <div class="flex items-center space-x-4">
+          <a href="#berita-utama" class="hover:text-slate-300 transition">Kembali ke Atas <i class="fa-solid fa-arrow-up ml-1"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification (Pengganti alert) -->
+  <div id="toastNotification" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl border border-slate-700 flex items-center gap-3 text-xs sm:text-sm font-medium">
+      <div class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+        <i class="fa-solid fa-check"></i>
+      </div>
+      <span id="toastMessage">Tautan berita berhasil disalin ke papan klip!</span>
+    </div>
+  </div>
+
+  <!-- JavaScript untuk Interaktivitas -->
+  <script>
+    // Data Responden Audit Sampah RT 03/RW 03 Desa Sulaiman
+    const respondentsData = [
+      {
+        nama: "Bapak Mega",
+        peran: "Ketua RW 03",
+        anggota: "4 jiwa",
+        organik: 5.0,
+        anorganik: 5.0,
+        total: 10.0,
+        kategori: "koordinasi",
+        metode: "Memilah sampah organik & anorganik; koordinator edukasi WAG warga"
+      },
+      {
+        nama: "Bapak John Effendi",
+        peran: "Warga RT 03",
+        anggota: "2 jiwa",
+        organik: 2.5,
+        anorganik: 2.5,
+        total: 5.0,
+        kategori: "daur-ulang",
+        metode: "Botol plastik dijual ke penampung daur ulang; membiasakan habiskan makanan"
+      },
+      {
+        nama: "Bapak Karyanto",
+        peran: "Warga RT 03",
+        anggota: "6 jiwa",
+        organik: 2.5,
+        anorganik: 2.5,
+        total: 5.0,
+        kategori: "tps",
+        metode: "Dibuang ke TPS umum; mengusulkan pengepul rongsok rutin"
+      },
+      {
+        nama: "Bapak Ardi",
+        peran: "Warga RT 03",
+        anggota: "4 jiwa (3 berpenghuni)",
+        organik: 5.0,
+        anorganik: 5.0,
+        total: 10.0,
+        kategori: "bakar",
+        metode: "Dibuang ke bangunan pengumpul & dibakar harian; usul penyuluhan TPS"
+      }
+    ];
+
+    let sortDirection = 'default'; // 'default' | 'desc' | 'asc'
+
+    // Render Tabel Responden Interaktif
+    function renderRespondentTable() {
+      const filterVal = document.getElementById('filterMetode').value;
+      const tbody = document.getElementById('respondentTableBody');
+      
+      let filtered = respondentsData.filter(item => {
+        if (filterVal === 'all') return true;
+        return item.kategori === filterVal;
+      });
+
+      if (sortDirection === 'desc') {
+        filtered.sort((a, b) => b.total - a.total);
+      } else if (sortDirection === 'asc') {
+        filtered.sort((a, b) => a.total - b.total);
+      }
+
+      tbody.innerHTML = filtered.map(row => `
+        <tr class="hover:bg-slate-800/60 transition">
+          <td class="py-3 px-3.5">
+            <div class="font-bold text-white">${row.nama}</div>
+            <div class="text-[11px] text-slate-400">${row.peran}</div>
+          </td>
+          <td class="py-3 px-3 text-center text-slate-300">${row.anggota}</td>
+          <td class="py-3 px-3 text-center font-semibold text-emerald-400">${row.organik.toFixed(1).replace('.', ',')} Kg</td>
+          <td class="py-3 px-3 text-center font-semibold text-amber-400">${row.anorganik.toFixed(1).replace('.', ',')} Kg</td>
+          <td class="py-3 px-3 text-center font-extrabold text-white">${row.total.toFixed(1).replace('.', ',')} Kg</td>
+          <td class="py-3 px-3.5 text-xs text-slate-300 leading-snug">${row.metode}</td>
+        </tr>
+      `).join('');
+    }
+
+    // Toggle Urutan Volume Sampah
+    function toggleSortVolume() {
+      const btn = document.getElementById('sortBtn');
+      if (sortDirection === 'default' || sortDirection === 'asc') {
+        sortDirection = 'desc';
+        btn.innerHTML = '<i class="fa-solid fa-arrow-down-wide-short text-emerald-400"></i><span>Terbesar (10 Kg)</span>';
+      } else {
+        sortDirection = 'asc';
+        btn.innerHTML = '<i class="fa-solid fa-arrow-up-short-wide text-amber-400"></i><span>Terkecil (5 Kg)</span>';
+      }
+      renderRespondentTable();
+    }
+
+    // Pengatur Ukuran Font Artikel (A- / A+)
+    let currentFontSize = 17; // px
+    function changeFontSize(delta) {
+      const articleBody = document.getElementById('articleBody');
+      currentFontSize = Math.min(Math.max(currentFontSize + (delta * 1.5), 14), 22);
+      articleBody.style.fontSize = currentFontSize + 'px';
+      showToast(`Ukuran teks artikel disesuaikan (${Math.round(currentFontSize)}px)`);
+    }
+
+    // Salin Tautan Berita dengan Fallback execCommand
+    function copyArticleLink() {
+      const dummyInput = document.createElement('input');
+      const urlToCopy = window.location.href;
+      document.body.appendChild(dummyInput);
+      dummyInput.value = urlToCopy;
+      dummyInput.select();
+      try {
+        document.execCommand('copy');
+        showToast('Tautan berita berhasil disalin ke papan klip!');
+      } catch (err) {
+        showToast('Gagal menyalin tautan secara otomatis.');
+      }
+      document.body.removeChild(dummyInput);
+    }
+
+    // Notifikasi Toast
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toastNotification');
+      const toastMsg = document.getElementById('toastMessage');
+      toastMsg.textContent = message;
+      
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 3000);
+    }
+
+    // Toggle Mobile Navigation
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      const mobileNav = document.getElementById('mobileNav');
+      mobileNav.classList.toggle('hidden');
+    });
+
+    // Reading Progress Indicator
+    window.addEventListener('scroll', () => {
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
+      document.getElementById('readingProgress').style.width = scrolled + '%';
+    });
+
+    // Inisialisasi awal saat halaman dimuat
+    document.addEventListener('DOMContentLoaded', () => {
+      renderRespondentTable();
+    });
+  </script>
+</body>
+</html>
